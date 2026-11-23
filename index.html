@@ -330,6 +330,10 @@ body.notes #viewport{display:none}
 .fig.ovf .imgbox img{border-radius:12px}
 .fd{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:6px solid var(--brick);z-index:2}
 .fd.same{border-color:var(--indigo)}
+.fig.fdpick .imgbox{cursor:pointer}
+.fdmiss{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;color:var(--bad);font-size:60px;font-weight:700;line-height:70px;text-align:center;pointer-events:none;z-index:3;animation:shake 420ms}
+.fdc{display:inline-block;margin-left:18px;font-size:28px;color:var(--g1);vertical-align:middle}
+.fdc b{color:var(--brick);font-size:34px}
 .fd:after{content:"";position:absolute;left:-14px;top:-14px;width:166px;height:166px;border-radius:50%;border:3px solid;border-color:inherit;opacity:.6;animation:ring 1.6s ease-out infinite}
 .fd .fl{position:absolute;top:152px;left:50%;width:240px;margin-left:-120px;text-align:center}
 .fd .fl span{display:inline-block;background:var(--brick);color:#fff;font-size:24px;font-weight:700;border-radius:8px;padding:2px 12px;white-space:nowrap}
@@ -342,6 +346,61 @@ body.notes #viewport{display:none}
 .bcard .bl{display:inline-block;background:var(--g2);color:#fff;font-size:20px;border-radius:6px;padding:0 10px;margin-bottom:4px}
 .bcard .bq{font-size:27px;line-height:1.4}
 .bcard .ba{font-size:28px;font-weight:700;color:var(--brick);margin-top:4px}
+/* ---------- 新增：名詞小卡 ---------- */
+.gt{color:var(--indigo);border-bottom:3px dotted var(--indigo);cursor:pointer;padding:0 2px}
+.gt:hover{background:var(--indigo-l)}
+.opt.right .gt{color:#fff;border-bottom-color:#fff}
+.opt.right .gt:hover{background:rgba(255,255,255,.2)}
+#gloss{position:absolute;z-index:75;width:620px;background:#fff;border:2px solid var(--indigo);border-radius:18px;padding:18px 24px;display:none}
+#gloss.show{display:block;animation:fadeIn 200ms}
+#gloss .gt1{font-size:36px;font-weight:700;color:var(--indigo);margin-bottom:6px}
+#gloss .gd{font-size:28px;line-height:1.5}
+#gloss .gq{margin-top:12px;background:var(--brick-l);border-radius:12px;padding:10px 16px;font-size:26px}
+#gloss .gq b{color:var(--brick)}
+#gloss .ga{display:none;margin-top:6px;font-weight:700;color:var(--ok)}
+#gloss .ga.on{display:block;animation:pop 380ms ease-out}
+#gloss .gbtn{font-size:22px;border:1.5px solid var(--brick);color:var(--brick);background:#fff;border-radius:8px;padding:2px 12px;margin-left:10px}
+#gloss .gx{position:absolute;right:14px;top:10px;border:none;background:none;font-size:30px;color:var(--g2)}
+/* ---------- 新增：藍染陷阱選項 ---------- */
+.opt .why{display:none;font-size:22px;font-weight:400;color:var(--bad);margin-top:4px;line-height:1.4}
+.opt.trap{border-color:var(--bad);border-style:dashed;opacity:.85}
+.opt.trap .why{display:block}
+/* ---------- 新增：站① 延伸補充 ---------- */
+.extbtn{font-size:26px;font-weight:700;border:2px solid var(--indigo);color:var(--indigo);background:#fff;border-radius:14px;padding:12px 24px}
+.extbtn:hover{background:var(--indigo-l)}
+.panel{position:absolute;left:0;top:0;width:1920px;height:1080px;background:var(--bg);z-index:70;display:none}
+.panel.show{display:block;animation:fadeIn 220ms}
+.panel .pclose{position:absolute;right:30px;top:24px;font-size:24px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 20px;z-index:3}
+.ext-t{position:absolute;left:60px;top:30px;font-size:48px;font-weight:700}
+.ext-s{position:absolute;left:60px;top:100px;font-size:26px;color:var(--g1)}
+.ecards{position:absolute;left:660px;top:160px;width:1200px;display:grid;grid-template-columns:1fr 1fr;grid-column-gap:32px;grid-row-gap:24px}
+.ecard{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 22px;height:340px;cursor:pointer;user-select:none;transition:border-color .2s}
+.ecard:hover{border-color:var(--g2)}
+.ecard .et{display:inline-block;color:#fff;font-size:22px;border-radius:8px;padding:2px 12px;margin-bottom:8px}
+.ecard .eq{font-size:29px;font-weight:700;line-height:1.4}
+.ecard .ea{display:none;font-size:25px;line-height:1.5;margin-top:10px}
+.ecard .eh{font-size:20px;color:var(--g2);margin-top:10px}
+.ecard.open{border-color:var(--brick)}
+.ecard.open .ea{display:block;animation:pop 380ms ease-out}
+.ecard.open .eh{display:none}
+.esum{position:absolute;left:60px;top:930px;width:1800px;text-align:center;font-size:32px;font-weight:700;background:var(--brick-l);border:2px solid var(--brick);border-radius:18px;padding:14px 24px;cursor:pointer}
+.esum .eh{font-weight:400;color:var(--g1)}
+/* ---------- 新增：課本面板＋螢光筆 ---------- */
+.tb-bar{position:absolute;left:30px;right:30px;top:18px;height:64px;display:flex;align-items:center}
+.tb-t{font-size:32px;font-weight:700;color:var(--brick);margin-right:24px;white-space:nowrap}
+.tb-tabs button,.tb-tools button{font-size:22px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 14px;margin-right:8px;white-space:nowrap}
+.tb-tabs button.on{border-color:var(--brick);color:var(--brick);font-weight:700}
+.tb-tools{margin-left:auto;display:flex;align-items:center;padding-right:150px}
+.tb-tools button.on{border-color:var(--ink);background:var(--g5);font-weight:700}
+.tb-tools .sw{display:inline-block;width:18px;height:18px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.tb-area{position:absolute;left:30px;top:96px;width:1860px;height:964px}
+.tb-box{position:absolute;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.tb-box img{display:block;width:100%;height:100%;-webkit-user-drag:none;user-select:none}
+.tb-box canvas{position:absolute;left:0;top:0;mix-blend-mode:multiply;cursor:crosshair}
+.tb-box canvas.erase{cursor:cell}
+.tb-ph{position:absolute;left:0;top:0;width:100%;height:100%;display:none;align-items:center;justify-content:center;font-size:26px;color:var(--g2);background:#ECEAE6}
+.tb-box.err .tb-ph{display:flex}
+#nav .tbbtn{width:auto;border-radius:23px;padding:0 16px;font-size:20px;opacity:1}
 /* ---------- 新增：十字方格表（第 5 頁） ---------- */
 .cross{position:absolute;left:0;top:0;width:1760px;height:700px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;grid-column-gap:180px;grid-row-gap:22px}
 .cq{position:relative;background:#fff;border:2px solid var(--line);border-radius:20px;padding:22px 30px;cursor:pointer;user-select:none;transition:border-color .25s,background .25s}
@@ -386,7 +445,22 @@ body.notes #viewport{display:none}
     <div id="boardTab" title="板書（B）">板<br>書<div class="dot"></div></div>
     <div id="board"><div class="bh">電子板書（按 B 收起）</div><div id="boardInner"></div></div>
     <div id="noteStrip"></div>
-    <div id="nav"><span id="pgno"></span><button id="btnPrev" title="上一步（←）">‹</button><button id="btnNext" title="下一步（→）">›</button></div>
+    <div id="nav"><span id="pgno"></span><button class="tbbtn" id="btnTb" title="打開課本（K）">課本</button><button id="btnPrev" title="上一步（←）">‹</button><button id="btnNext" title="下一步（→）">›</button></div>
+    <div id="gloss"></div>
+    <div class="panel" id="ext"></div>
+    <div class="panel" id="tb">
+      <div class="tb-bar"><span class="tb-t">課本</span><span class="tb-tabs" id="tbTabs"></span>
+        <span class="tb-tools" id="tbTools">
+          <button data-tool="y" class="on"><span class="sw" style="background:#FFE14D"></span>螢光筆</button>
+          <button data-tool="p"><span class="sw" style="background:#FF9EC4"></span>螢光筆</button>
+          <button data-tool="e">橡皮擦</button>
+          <button data-act="w" id="tbW">筆寬：中</button>
+          <button data-act="undo">復原</button>
+          <button data-act="clear">全部清除</button>
+        </span></div>
+      <button class="pclose" data-act="close">關閉（K）</button>
+      <div class="tb-area"><div class="tb-box" id="tbBox"><img id="tbImg" alt="課本" draggable="false"><canvas id="tbCv"></canvas><div class="tb-ph" id="tbPh"></div></div></div>
+    </div>
     <div id="toast"></div>
     <div id="modal"></div>
   </div>
@@ -434,25 +508,27 @@ var STATIONS = [
   { key: "b1", name: "騎樓與牌樓", cat: "建築", stamp: "建築", layout: "pair",
     images: ["sanxia-street.png", "building-facade.png"],
     level: "理解", question: "下雨天走在老街上，為什麼可以不撐傘？",
+    // {{名詞}} 會變成可點的「名詞小卡」，內容寫在下方 GLOSSARY
     points: [
-      "這種走廊叫做<b>騎樓</b>。三峽老街的騎樓有<b>連續的拱圈</b>。",
+      "這種走廊叫做<b>{{騎樓}}</b>。三峽老街的騎樓有<b>連續的{{拱圈}}</b>。",
       "騎樓讓店面空間可以<b>向外延伸</b>，也可以<b>遮陽避雨</b>。",
-      "房子正面頂端的裝飾叫做<b>牌樓</b>，屬於<b>巴洛克式</b>風格。",
-      "三峽老街是臺灣少數<b>完整且有歷史價值的傳統街區</b>。"
+      "房子正面頂端的裝飾叫做<b>{{牌樓}}</b>，屬於<b>{{巴洛克式}}</b>風格。",
+      "三峽老街是臺灣少數<b>完整且有歷史價值的{{傳統街區}}</b>。"
     ],
+    ext: true,   // 顯示「延伸補充：建築裡的文化密碼」按鈕（內容在 EXT_CULTURE）
     board: "騎樓連續拱圈、巴洛克式牌樓",
     focus: "騎樓（連續拱圈、遮陽避雨、店面延伸）、巴洛克式牌樓",
     qs: [["下雨天走在老街上，為什麼可以不撐傘？", "理解"], ["追問：騎樓除了躲雨，夏天還有什麼好處？", "推理"]],
-    notes: "請一位學生回答後複述：「對，有<b>騎樓</b>可以躲雨。」追問：「騎樓除了躲雨，<b>夏天</b>還有什麼好處？」（遮陽）。指著右圖說明牌樓。約 1 分鐘。"
+    notes: "請一位學生回答後複述：「對，有<b>騎樓</b>可以躲雨。」追問：「騎樓除了躲雨，<b>夏天</b>還有什麼好處？」（遮陽）。指著右圖說明牌樓。約 1 分鐘。時間允許時點左下「延伸補充」，請學生猜每張卡片的答案再翻開（資料：臺北大學三峽地方資料館、交通部觀光署三峽老街介紹）。"
   },
   { key: "b2", name: "祖師廟", cat: "信仰", stamp: "信仰", layout: "choice",
     image: "zushi-temple.png",
     level: "記憶", question: "三峽祖師廟供奉的是哪一位神明？",
     options: ["媽祖", "清水祖師", "土地公", "關公"], correct: [1],
     points: [
-      "建於<b>西元 1769 年</b>，已經有<b>兩百多年</b>歷史。",
+      "建於<b>西元 1769 年</b>，供奉<b>{{清水祖師}}</b>，已經有<b>兩百多年</b>歷史。",
       "是三峽當地<b>信仰與社會活動的中心</b>。",
-      "第三次整修由藝術家<b>李梅樹</b>主導，以木為頂、以石為基，<b>五門三殿式</b>格局，<b>石雕、石刻</b>非常精美。"
+      "第三次整修由藝術家<b>{{李梅樹}}</b>主導，以木為頂、以石為基，<b>{{五門三殿式}}</b>格局，<b>{{石雕}}、石刻</b>非常精美。"
     ],
     board: "祖師廟（1769 年，清水祖師）",
     focus: "祖師廟：1769 年、清水祖師、信仰與社會活動中心、李梅樹、五門三殿式",
@@ -464,7 +540,7 @@ var STATIONS = [
     level: "推理", question: "這個麵包為什麼叫做「金牛角」？",
     points: [
       "形狀像<b>牛角</b>，表皮<b>金黃</b>，口感<b>外酥內嫩</b>。",
-      "是三峽有名的<b>特產</b>，很多人到老街會買來當<b>伴手禮</b>。",
+      "是三峽有名的<b>{{特產}}</b>，很多人到老街會買來當<b>{{伴手禮}}</b>。",
       "現在很多店家還會<b>開發新口味</b>。"
     ],
     board: "金牛角麵包",
@@ -476,17 +552,22 @@ var STATIONS = [
     image: "indigo.png",
     level: "理解", question: "以前三峽為什麼很適合發展染布？請選出 3 個原因。",
     options: [
-      "這裡是染料植物「馬藍」的重要產地",
-      "靠近三峽河，適合漂洗和晒布",
-      "淡水河河運方便，布可以經由萬華賣到其他地方",
-      "這裡有很多大型工廠",
-      "這裡有高速公路"
+      "這裡是染料植物「{{馬藍}}」的重要產地",
+      "靠近三峽河，適合{{漂洗}}和晒布",
+      "淡水河{{河運}}方便，布可以經由{{萬華}}賣到其他地方",
+      "三峽靠近大海，染好的布可以直接用大船運到國外",
+      "那時候已經有火車和大卡車，可以把布載到各地"
     ], correct: [0, 1, 2],
-    extra: "所以三峽成為當時重要的<b>染布集散地</b>，現在民權街上還保留了許多當時的<b>染坊建築</b>。",
+    // 陷阱選項（學生常見的迷思）：揭曉時在選項下方顯示為什麼不對
+    traps: {
+      3: "不對！三峽在山邊、不靠海；布要先沿著淡水河用船運到萬華，再轉運到其他地方。",
+      4: "不對！清代染布最興盛時，臺灣還沒有火車和卡車，貨物主要靠船走淡水河。"
+    },
+    extra: "所以三峽成為當時重要的<b>染布{{集散地}}</b>，現在民權街上還保留了許多當時的<b>{{染坊}}建築</b>。",
     board: "藍染（馬藍、三峽河、河運）",
     focus: "藍染發展原因：馬藍產地、三峽河漂洗晒布、淡水河河運（萬華）",
     qs: [["以前三峽為什麼很適合發展染布？請選出 3 個原因。", "理解"]],
-    notes: "請第四組學生上台點選卡片（老師用滑鼠模擬）。「<b>第四組上來選得完全正確，加兩分！</b>」（按兩次 4）。"
+    notes: "請第四組學生上台點選卡片（老師用滑鼠模擬）。後兩個是<b>陷阱選項</b>（迷思：把河運當成海運、以為三峽靠海；以為以前就有火車卡車），揭曉時選項下方會說明為什麼不對。「<b>第四組上來選得完全正確，加兩分！</b>」（按兩次 4）。可點「馬藍」「萬華」名詞小卡補充。"
   }
 ];
 
@@ -523,14 +604,14 @@ var LESSON = [
     situation: { title: "情境任務", q: "假如你是兩百年前的小販，想讓東西賣得最好，你會把攤子擺在哪裡？",
       opts: [
         ["安靜的山坡上", "no", "山坡上很安靜……會有很多人經過嗎？再想想！"],
-        ["祖師廟前的廣場", "ok", "沒錯！來拜拜的人很多——人潮帶來錢潮，東西就比較好賣！"],
+        ["廟前廣場", "ok", "沒錯！來拜拜的人很多——人潮帶來錢潮，東西就比較好賣！"],
         ["稻田的正中間", "no", "田裡的人都在忙著工作，會有空來買東西嗎？"]
       ] },
     wiki: "<b>市集</b>：在固定的時間、地點，進行貨物買賣的場所。",
     cards: ["老街", "廟宇", "市集／商店街", "人潮聚集"],   // 卡片打亂後的順序
     order: [1, 3, 2, 0],                                     // 正確順序（對應上面 cards 的編號）
     explain: "家鄉發展的過程中，<b class='hl'>廟宇</b>是人們常常聚集的地方，吸引商人、小販到廟宇附近做買賣，形成<b class='hl'>市集或商店街</b>；其中一部分慢慢演變成現在的<b class='hl'>老街</b>。",
-    sanxia: "三峽也是這樣！祖師廟附近的<b>三角湧街</b>，就是三峽早期的市集中心，後來成為今天的<b>三峽老街</b>。",
+    sanxia: "三峽也是這樣！祖師廟附近的<b>{{三角湧街}}</b>，就是三峽早期的市集中心，後來成為今天的<b>三峽老街</b>。",
     focus: "老街的形成：廟宇 → 人潮聚集 → 市集／商店街 → 老街；認識「市集」",
     qs: [["家鄉的老街，是怎麼形成的？（課本 p.64 課前預習）", "理解"], ["情境任務：假如你是兩百年前的小販，會把攤子擺在哪裡？為什麼？", "推理"], ["排序挑戰：把老街形成的過程排出來", "推理"]],
     notes: "情境任務：先請一位學生選，<b>若選錯就念畫面上的提示再追問</b>（鷹架），不要直接給答案；選對後複述：「對！拜拜的人多，東西就好賣。」排序挑戰：「請第二組的<b>小強</b>上台排排看。」老師自己拖曳，<b>故意先把「老街」放第一格</b>，按「檢查答案」後引導：「最早出現的是什麼？我們剛剛去的祖師廟在哪裡？」再修正。正解出現後全班一起念。"
@@ -540,7 +621,7 @@ var LESSON = [
     q1: "觀察圖 1 和圖 2，有哪些相同的地方？有哪些不同的地方？",
     findTask: "時空大家來找碴：30 秒內找出：<b style='color:var(--indigo)'>1 個沒變</b>的地方、<b class='hl'>2 個改變</b>的地方！",
     same: "<b>廟宇</b>一直都在。",
-    diff: "<b>攤販</b>變成固定的<b>店面</b>；店家也住在裡面，成為<b>住家和店面兼具的街屋</b>。",
+    diff: "<b>攤販</b>變成固定的<b>店面</b>；店家也住在裡面，成為<b>住家和店面兼具的{{街屋}}</b>。",
     // 我是老街小老闆：[情境, 答案]；答案前的編號對應 HOTSPOTS.shophouse
     boss: [
       ["下雨天，客人想買東西卻沒帶傘，可以走在哪裡？", "① 騎樓：供顧客、行人遮陽避雨"],
@@ -557,7 +638,7 @@ var LESSON = [
          ["我是老街小老闆：下雨天客人去哪裡？挑貨付錢去哪裡？打烊後老闆一家去哪裡？", "理解"],
          ["一棟老街的房子同時有哪兩種功用？", "理解"],
          ["課本提問 2：圖 2 的街屋和現在的建築有什麼不同？", "推理"]],
-    notes: "<b>大家來找碴</b>：「偵探們，穿越時空了！30 秒內找出 1 個沒變、2 個改變的地方！」倒數結束後追問：「哪一座建築一直都在原地沒搬家？」「以前搭帳篷擺攤的小販，後來變成什麼？」再按下一步出現發光圈圈。<b>我是老街小老闆</b>：每個情境念完，請全班「<b>用手比 1、2、3</b>」，掃視後再揭曉。最後問：「一棟房子同時有哪兩種功用？」請全班一起說「<b>做生意＋住家</b>」。若時間不夠，第三部分只念參考答案帶過，<b>本頁要在 13:00 前結束</b>。"
+    notes: "<b>大家來找碴</b>：「偵探們，穿越時空了！30 秒內找出 1 個沒變、2 個改變的地方！」倒數結束後追問：「哪一座建築一直都在原地沒搬家？」「以前搭帳篷擺攤的小販，後來變成什麼？」請學生上台<b>直接點圖片</b>找差異：點對的地方會圈出來並顯示「已找到 n／5」，點錯會出現紅色 ✕。按下一步會補齊還沒找到的圈圈。<b>我是老街小老闆</b>：每個情境念完，請全班「<b>用手比 1、2、3</b>」，掃視後再揭曉。最後問：「一棟房子同時有哪兩種功用？」請全班一起說「<b>做生意＋住家</b>」。若時間不夠，第三部分只念參考答案帶過，<b>本頁要在 13:00 前結束</b>。"
   },
   { id: "summary", type: "summary", stage: 3, label: "綜合活動", header: "重點整理｜老街十字方格表", steps: 9,
     timer: { name: "綜合一", from: 780, to: 840 },
@@ -613,6 +694,64 @@ var LESSON = [
     notes: "課後資源，試教時不使用；需要網路。"
   }
 ];
+
+/* 名詞小卡：在內文寫 {{名詞}} 就會變成可點的字。d＝解釋，q＝想一想（可省略），a＝想一想的答案（可省略，點「看答案」才出現） */
+var GLOSSARY = {
+  "騎樓": { d: "房子一樓靠街道的地方往內縮，樓上蓋在上面，下面就變成有屋頂的走廊。臺語叫做「亭仔腳」。", q: "你家或學校附近有沒有騎樓？下雨天走在哪裡最不會淋濕？" },
+  "拱圈": { d: "上面是半圓形的門洞。三峽老街的騎樓是一個接一個的拱圈連在一起，所以叫「連續拱圈」。" },
+  "牌樓": { d: "房子正面最上方高起來的那一面裝飾牆，常常寫著店號或家族的姓氏，就像房子的大招牌。", q: "如果你家也有牌樓，你想在上面放什麼字或圖案？" },
+  "巴洛克式": { d: "從歐洲傳來的一種建築風格，喜歡用彎彎曲曲、很華麗的花草裝飾。", q: "臺灣的老街，為什麼會有歐洲的建築風格？", a: "日治時期改建老街時，流行模仿歐洲的建築樣式。點左下「延伸補充」可以看更多！" },
+  "傳統街區": { d: "保留以前樣子的一整條街或一整片老房子，走進去就能看到過去人們生活的樣子。" },
+  "清水祖師": { d: "從中國福建安溪傳來的神明。早期從安溪來到三峽的移民，把家鄉的信仰也一起帶過來。" },
+  "李梅樹": { d: "在三峽出生的有名畫家。他花了三十多年帶領祖師廟的重建，請許多藝術家一起設計雕刻，讓祖師廟像一座藝術館。" },
+  "五門三殿式": { d: "廟的正面有五個大門，裡面分成前、中、後三座大殿，是規模很大的廟宇格局。" },
+  "石雕": { d: "用石頭雕刻出人物、動物、花草或文字。祖師廟的石柱和石牆上有很多精美的石雕。", q: "下次去廟裡，可以找找看柱子上雕了什麼？" },
+  "特產": { d: "某個地方特別有名、別的地方比較少見的產品。" },
+  "伴手禮": { d: "出去玩或拜訪別人時，帶回來（或帶過去）送給親友的小禮物。", q: "你出去玩的時候，買過什麼伴手禮？" },
+  "馬藍": { d: "一種植物，又叫「大菁」。把它的葉子泡水、發酵，就能做成藍色的染料。", q: "染布的店，為什麼要開在種很多馬藍的地方？", a: "原料就在旁邊，取得方便又省錢！" },
+  "漂洗": { d: "把染好的布放進流動的河水裡清洗，把多餘的染料洗掉。" },
+  "河運": { d: "用船在河上運送人和貨物。以前沒有火車和大卡車時，河運是很重要的交通方式。" },
+  "萬華": { d: "今天臺北市的萬華區，以前叫「艋舺」，是淡水河邊熱鬧的港口，很多貨物在這裡上下船。", q: "布為什麼要先運到萬華？", a: "萬華是熱鬧的大港口，船可以把布再運到更遠的地方去賣。" },
+  "集散地": { d: "各地的貨物先集中到這裡，再分送到其他地方去賣的地方。" },
+  "染坊": { d: "以前專門幫人染布的店家或工作坊。現在民權街上還看得到寫著「染坊」字樣的老房子。" },
+  "三角湧街": { d: "三峽以前叫「三角湧」，三角湧街就是今天的三峽老街（民權街）。", q: "猜猜看，「三角湧」這個名字和什麼有關？", a: "和河流有關！大漢溪、三峽溪、橫溪在這裡會合，形成三角形的水域，水流洶湧。" },
+  "街屋": { d: "沿著街道一間接一間蓋的房子，通常細細長長，前面做生意、後面和樓上住人。" }
+};
+
+/* 站① 延伸補充：一棟老街房子裡的多元文化（點卡片翻開答案）
+   資料：國立臺北大學三峽地方資料館、交通部觀光署「三峽老街」介紹 */
+var EXT_CULTURE = {
+  title: "延伸補充｜一棟老街房子，藏著好幾種文化",
+  sub: "先請學生猜猜看，再點一下卡片翻開答案。",
+  cards: [
+    { tag: "漢人傳統", color: "var(--brick)", q: "紅磚牆、細細長長的「前店後住」房子，是誰的習慣？",
+      a: "早期從福建來的漢人移民，習慣用<b class='hl'>紅磚</b>蓋房子，街屋細細長長、<b class='hl'>前面做生意、後面住人</b>。牌樓上的花瓶（平安）、八卦（避邪）也是漢人的吉祥圖案。" },
+    { tag: "西方（歐洲）風格", color: "var(--indigo)", q: "華麗的牌樓、半圓形的拱門，像哪裡的建築？",
+      a: "像歐洲！<b class='hl'>巴洛克式</b>喜歡彎曲華麗的花草裝飾；<b class='hl'>拱門</b>學習古羅馬，柱子學習古希臘的樣式。" },
+    { tag: "日治時期改建", color: "var(--g1)", q: "歐洲風格的房子，怎麼會出現在三峽？",
+      a: "1895 年三角湧街在戰爭中被燒毀；<b class='hl'>1916 年</b>日本政府推動「市街改正」，店家自己出錢，把房子正面改建成當時流行的<b class='hl'>仿歐洲風格</b>，才有今天的樣子。" },
+    { tag: "臺灣的氣候", color: "var(--ok)", q: "為什麼每一間店前面，都要留一段騎樓？",
+      a: "臺灣夏天<b class='hl'>炎熱</b>、又常<b class='hl'>下雨</b>，騎樓可以遮陽避雨，客人逛街、買東西都舒服；當時的建築規定，也要街屋留下騎樓（亭仔腳）。" }
+  ],
+  sum: "一棟三峽老街的房子＝漢人傳統＋歐洲風格＋日治改建＋臺灣氣候 → 不同文化融合在一起！"
+};
+
+/* 課本面板（K 鍵或右下「課本」按鈕）：每頁對應的課本圖片；pen＝螢光筆粗細（圖片高度的比例） */
+var TB_IMG = {
+  "p62-63": { src: "img/textbook/p62-63.png", label: "課本 p.62–63", pen: 0.028 },
+  "p64-65": { src: "img/textbook/p64-65.png", label: "課本 p.64–65", pen: 0.032 },
+  "p64": { src: "img/textbook/p64.png", label: "課本 p.64", pen: 0.032 },
+  "p65": { src: "img/textbook/p65.png", label: "課本 p.65", pen: 0.032 },
+  "x-street": { src: "img/textbook/x-street.png", label: "重點｜三峽老街", pen: 0.1 },
+  "x-temple": { src: "img/textbook/x-temple.png", label: "重點｜祖師廟", pen: 0.09 },
+  "x-bread": { src: "img/textbook/x-bread.png", label: "重點｜金牛角", pen: 0.14 },
+  "x-indigo": { src: "img/textbook/x-indigo.png", label: "重點｜藍染", pen: 0.095 }
+};
+var TEXTBOOK = {
+  cover: ["p62-63", "p64-65"], p1: ["p62-63"], map: ["p62-63", "x-street"],
+  b1: ["p62-63", "x-street"], b2: ["p62-63", "x-temple"], b3: ["p62-63", "x-bread"], b4: ["p62-63", "x-indigo"],
+  form: ["p64", "p64-65"], house: ["p65", "p64-65"], summary: ["p64-65"], quiz: ["p65", "p64-65"], links: ["p62-63", "p64-65"]
+};
 
 var STAGE_NAMES = ["引起動機", "發展活動", "綜合活動"];
 
@@ -706,6 +845,8 @@ function head(P, title, extra) {
 }
 // 提問層次（記憶／理解／推理／評鑑）只寫在教案與講稿，不顯示在學生畫面上
 function qhtml(text, level, cls) { return '<div class="q ' + (cls || "") + '">' + text + '</div>'; }
+// {{名詞}} → 可點的名詞小卡
+function gl(s) { return String(s).replace(/\{\{([^}]+)\}\}/g, function (m, t) { return GLOSSARY[t] ? '<span class="gt" data-g="' + t + '">' + t + '</span>' : t; }); }
 
 /* =====================================================================
    五、各頁渲染
@@ -780,7 +921,7 @@ RENDER.map = function (P) {
   return head(P) + '<div class="body">' +
     '<div class="ab stampcard" style="left:230px;top:-4px;width:1300px;height:140px"><div class="sc-t">集章卡<small>集滿 4 個印章</small></div>' + cells + '</div>' +
     '<div class="ab mapbox" style="left:130px;top:160px;width:1500px;height:640px">' + mapSVG() + btns +
-    '<div class="mapnote">三峽老街：新北市三峽區民權街的一部分，舊名「三角湧街」，是三峽早期的市集中心。</div>' +
+    '<div class="mapnote">' + gl("三峽老街：新北市三峽區民權街的一部分，舊名「{{三角湧街}}」，是三峽早期的市集中心。") + '</div>' +
     (all ? '<div class="done-banner pop on">導覽任務完成！</div>' : "") +
     '</div></div>';
 };
@@ -791,32 +932,34 @@ var STATION_LAYOUT = {
     return fig(st.images[0], { style: "left:0;top:0;width:1100px;height:370px" }) +
       fig(st.images[1], { style: "left:1130px;top:0;width:630px;height:370px" }) +
       '<div class="ab rv" data-s="1" style="left:0;top:405px;width:1760px">' + qhtml(st.question) + '</div>' +
-      '<div class="ab rv" data-s="2" style="left:0;top:500px;width:1760px"><ul class="points grid2">' + st.points.map(function (p) { return "<li>" + p + "</li>"; }).join("") + '</ul></div>';
+      '<div class="ab rv" data-s="2" style="left:0;top:500px;width:1760px"><ul class="points grid2">' + st.points.map(function (p) { return "<li>" + gl(p) + "</li>"; }).join("") + '</ul></div>';
   },
   choice: function (st) {
     var opts = st.options.map(function (o, i) { return '<div class="opt" data-o="' + i + '"><span class="ol">' + "ABCD"[i] + '</span>' + o + CHECK + '</div>'; }).join("");
     return fig(st.image, { style: "left:0;top:0;width:1760px;height:350px" }) +
       '<div class="ab rv" data-s="1" style="left:0;top:375px;width:1760px">' + qhtml(st.question) + '</div>' +
       '<div class="ab rv opts4" data-s="1" style="left:0;top:460px;width:1760px">' + opts + '</div>' +
-      '<div class="ab rv" data-s="2" style="left:0;top:610px;width:1340px"><ul class="points">' + st.points.map(function (p) { return "<li>" + p + "</li>"; }).join("") + '</ul></div>';
+      '<div class="ab rv" data-s="2" style="left:0;top:610px;width:1340px"><ul class="points">' + st.points.map(function (p) { return "<li>" + gl(p) + "</li>"; }).join("") + '</ul></div>';
   },
   side: function (st) {
     return fig(st.image, { style: "left:0;top:0;width:780px;height:760px", cls: "top" }) +
       '<div class="ab rv" data-s="1" style="left:840px;top:0;width:920px">' + qhtml(st.question) + '</div>' +
-      '<div class="ab rv" data-s="2" style="left:840px;top:150px;width:920px"><ul class="points">' + st.points.map(function (p) { return "<li>" + p + "</li>"; }).join("") + '</ul></div>';
+      '<div class="ab rv" data-s="2" style="left:840px;top:150px;width:920px"><ul class="points">' + st.points.map(function (p) { return "<li>" + gl(p) + "</li>"; }).join("") + '</ul></div>';
   },
   multi: function (st) {
-    var opts = st.options.map(function (o, i) { return '<div class="opt" data-o="' + i + '"><span class="box"></span>' + o + '</div>'; }).join("");
+    var traps = st.traps || {};
+    var opts = st.options.map(function (o, i) { return '<div class="opt" data-o="' + i + '"><span class="box"></span>' + gl(o) + (traps[i] ? '<div class="why">' + traps[i] + '</div>' : '') + '</div>'; }).join("");
     return fig(st.image, { style: "left:0;top:0;width:600px;height:640px", cls: "top" }) +
       '<div class="ab rv" data-s="1" style="left:650px;top:0;width:1110px">' + qhtml(st.question, null, "sm") + '</div>' +
       '<div class="ab rv optlist" data-s="1" style="left:650px;top:80px;width:1110px">' + opts + '</div>' +
-      '<div class="ab rv" data-s="2" style="left:650px;top:560px;width:1110px;font-size:30px">' + st.extra.replace(/<b>/g, "<b class='hl'>") + '</div>';
+      '<div class="ab rv" data-s="2" style="left:650px;top:610px;width:1110px;font-size:30px">' + gl(st.extra.replace(/<b>/g, "<b class='hl'>")) + '</div>';
   }
 };
 
 function stationHTML(P, st, i) {
   return head(P, "導覽站 " + NUMS[i] + " " + st.name, '<span class="chip">' + st.cat + '</span><button class="backmap">← 回到地圖</button>') +
     '<div class="body">' + STATION_LAYOUT[st.layout](st) +
+    (st.ext ? '<button class="ab extbtn" style="left:0;bottom:0">延伸補充｜建築裡的文化密碼</button>' : '') +
     '<button class="ab rv pop stampbtn" data-s="' + ST_LAST + '" style="right:0;bottom:0">' + STAMP_MINI + '蓋章，回到地圖</button></div>';
 }
 
@@ -840,7 +983,7 @@ RENDER.form = function (P) {
           '<span><span class="msg-ok" id="sortMsg"></span>　<button class="btn ghostbtn" id="btnShuffle">重來</button>　<button class="btn" id="btnCheck">檢查答案</button></span>' +
         '</div></div>' +
       '<div class="ab rv card-soft" data-s="5" style="left:0;top:300px;width:1760px;font-size:32px">' + P.explain + '</div>' +
-      '<div class="ab rv pop wiki" data-s="6" style="left:0;top:500px;width:1760px;border-color:var(--brick)"><span class="wt" style="background:var(--brick)">連結三峽</span><div class="wb">' + P.sanxia + '</div></div>' +
+      '<div class="ab rv pop wiki" data-s="6" style="left:0;top:500px;width:1760px;border-color:var(--brick)"><span class="wt" style="background:var(--brick)">連結三峽</span><div class="wb">' + gl(P.sanxia) + '</div></div>' +
     '</div></div>';
 };
 
@@ -870,9 +1013,10 @@ RENDER.house = function (P) {
   var hs = HOTSPOTS.shophouse.map(function (h, i) {
     return '<div class="hs gray" data-bh="' + i + '" style="left:' + h.left + '%;top:' + h.top + '%">' + h.n + '</div>';
   }).join("");
-  function circles(list) {
+  // 找碴圈圈：學生點對位置才出現（fdFound）；按到步驟 2 時全部補齊（HOOKS.house → applyFound）
+  function circles(list, img) {
     return list.map(function (c, i) {
-      return '<div class="fd ' + c.kind + ' rv pop" data-s="2" style="left:' + c.left + '%;top:' + c.top + '%;transition-delay:' + (i * 200) + 'ms"><div class="fl"><span>' + c.label + '</span></div></div>';
+      return '<div class="fd ' + c.kind + ' rv pop" data-fd="' + img + '-' + i + '" style="left:' + c.left + '%;top:' + c.top + '%"><div class="fl"><span>' + c.label + '</span></div></div>';
     }).join("");
   }
   var cards = P.boss.map(function (b, i) {
@@ -884,14 +1028,14 @@ RENDER.house = function (P) {
   return head(P) + '<div class="body">' +
     // 第一部分：時空大家來找碴（步驟 0–3）
     '<div class="ab scene" data-s="0" data-e="3" style="left:0;top:0;width:1760px;height:850px">' +
-      fig("early-market.png", { style: "left:0;top:0;width:860px;height:480px", cap: "圖 1　早期市集示意圖", cls: "ovf", hs: circles(HOTSPOTS.findDiff.early) }) +
-      fig("shophouse.png", { style: "left:900px;top:0;width:860px;height:480px", cap: "圖 2　老街的街屋空間示意圖", cls: "ovf", hs: circles(HOTSPOTS.findDiff.shop) }) +
+      fig("early-market.png", { style: "left:0;top:0;width:860px;height:480px", cap: "圖 1　早期市集示意圖", cls: "ovf fdpick fd-early", hs: circles(HOTSPOTS.findDiff.early, "early") }) +
+      fig("shophouse.png", { style: "left:900px;top:0;width:860px;height:480px", cap: "圖 2　老街的街屋空間示意圖", cls: "ovf fdpick fd-shop", hs: circles(HOTSPOTS.findDiff.shop, "shop") }) +
       '<div class="ab rv" data-s="1" data-e="1" style="left:0;top:520px;width:1760px">' + qhtml(b1 + P.q1) + '</div>' +
-      '<div class="ab rv" data-s="1" data-e="1" style="left:0;top:604px;width:1760px;font-size:32px">' + P.findTask + '<span class="cd" id="cd">30</span></div>' +
+      '<div class="ab rv" data-s="1" data-e="1" style="left:0;top:604px;width:1760px;font-size:32px">' + P.findTask + '<span class="cd" id="cd">30</span><span class="fdc" id="fdc"></span></div>' +
       '<div class="ab rv" data-s="2" data-e="3" style="left:0;top:530px;width:1760px">' + qhtml(b1 + P.q1, null, "sm") + '</div>' +
       '<div class="ab rv cmp grid2" data-s="3" style="left:0;top:620px;width:1760px">' +
         '<div class="card-soft"><span class="ct" style="background:var(--indigo)">相同</span><div class="cb">' + P.same.replace(/<b>/g, "<b class='hl'>") + '</div></div>' +
-        '<div class="card-soft"><span class="ct" style="background:var(--brick)">不同</span><div class="cb">' + P.diff.replace(/<b>/g, "<b class='hl'>") + '</div></div>' +
+        '<div class="card-soft"><span class="ct" style="background:var(--brick)">不同</span><div class="cb">' + gl(P.diff.replace(/<b>/g, "<b class='hl'>")) + '</div></div>' +
       '</div></div>' +
     // 第二部分：我是老街小老闆（步驟 4–11）
     '<div class="ab scene" data-s="4" data-e="11" style="left:0;top:0;width:1760px;height:850px">' +
@@ -994,7 +1138,7 @@ HOOKS.map = function (s) {
     var o = opts[i], good = st.correct.indexOf(i) >= 0;
     o.classList.toggle("sel", !!sel[i] && s < ST_LAST);
     o.classList.remove("ok", "right", "dim");
-    if (s >= ST_LAST) o.classList.add(good ? (st.layout === "choice" ? "ok" : "right") : "dim");
+    if (s >= ST_LAST) o.classList.add(good ? (st.layout === "choice" ? "ok" : "right") : (st.traps && st.traps[i] ? "trap" : "dim"));
   }
 };
 HOOKS.form = function (s) {
@@ -1006,6 +1150,7 @@ HOOKS.form = function (s) {
 HOOKS.house = function (s) {
   // 找碴倒數：只在步驟 1 運作；離開就停，回到步驟 1 從 30 重新開始
   if (s === 1) { if (!cdTimer) startCountdown(); } else stopCountdown();
+  applyFound(s);
   // 小老闆編號：步驟 6、8、10 依序由灰變紅
   var bh = pageEl.querySelectorAll(".hs[data-bh]");
   for (var i = 0; i < bh.length; i++) {
@@ -1014,6 +1159,38 @@ HOOKS.house = function (s) {
   }
   if (s >= 11) addBoard("house");
 };
+/* ---------- 第 4 頁：時空大家來找碴（點圖片找差異） ---------- */
+var fdFound = {};
+var FD_HIT = 95;   // 點擊位置離圈圈中心多近（舞台像素）算找到
+function applyFound(s) {
+  var els = pageEl.querySelectorAll(".fd[data-fd]"), n = 0;
+  for (var i = 0; i < els.length; i++) {
+    var f = !!fdFound[els[i].getAttribute("data-fd")]; if (f) n++;
+    els[i].classList.toggle("on", s >= 2 || f);
+  }
+  var c = $("fdc"); if (c) c.innerHTML = "已找到 <b>" + n + "</b>／" + els.length;
+}
+function clickFind(figEl, e) {
+  var box = figEl.querySelector(".imgbox"), r = box.getBoundingClientRect();
+  var px = (e.clientX - r.left) / r.width * 100, py = (e.clientY - r.top) / r.height * 100;
+  if (px < 0 || px > 100 || py < 0 || py > 100) return;
+  var img = figEl.classList.contains("fd-early") ? "early" : "shop", list = HOTSPOTS.findDiff[img];
+  var w = r.width / scale, h = r.height / scale, hit = -1;
+  for (var i = 0; i < list.length; i++) {
+    var dx = (px - list[i].left) / 100 * w, dy = (py - list[i].top) / 100 * h;
+    if (Math.sqrt(dx * dx + dy * dy) <= FD_HIT) { hit = i; break; }
+  }
+  if (hit >= 0) {
+    var k = img + "-" + hit; if (fdFound[k]) return;
+    fdFound[k] = true; applyFound(state.step);
+    var total = HOTSPOTS.findDiff.early.length + HOTSPOTS.findDiff.shop.length;
+    toast(Object.keys(fdFound).length >= total ? "全部找到了！時空偵探好厲害！" : "找到了！" + list[hit].label);
+  } else {
+    var m = document.createElement("div");
+    m.className = "fdmiss"; m.textContent = "✕"; m.style.left = px + "%"; m.style.top = py + "%";
+    box.appendChild(m); setTimeout(function () { if (m.parentNode) m.parentNode.removeChild(m); }, 800);
+  }
+}
 var cdTimer = null, cdLeft = 30;
 function startCountdown() {
   stopCountdown(); cdLeft = 30; drawCountdown();
@@ -1189,7 +1366,7 @@ document.addEventListener("mouseup", function (e) {
 function renderPage() {
   var P = cur();
   if (P.type === "quiz" && state.step < 4) matchS = null;
-  stopCountdown();
+  stopCountdown(); closeGloss();
   pageEl.innerHTML = RENDER[P.type](P);
   if (P.type === "form") resetSort();
   applySteps();
@@ -1271,6 +1448,7 @@ function goPage(i, last) {
   state.step = last ? LESSON[i].steps : 0;
   if (LESSON[i].type === "summary") crossLv = {};
   if (LESSON[i].type === "form") sitPick = null;
+  if (LESSON[i].type === "house") fdFound = {};
   if (LESSON[i].type === "quiz") matchS = null;
   if (LESSON[i].type === "summary") { ["form", "house", "b1", "b2", "b3", "b4"].forEach(function (k) { state.flags[k] = true; }); renderBoard(); $("board").classList.remove("open"); }
   renderPage();
@@ -1325,13 +1503,14 @@ function askReset() {
 function doReset() {
   closeModal();
   state = defaultState(); optSel = {}; oxSel = {}; sitPick = null; crossLv = {}; matchS = null; ui.notes = false;
+  tbS.strokes = {}; tbS.hist = {}; closeTb(); closeExt(); closeGloss(); fdFound = {};
   $("board").classList.remove("open"); $("boardTab").classList.remove("new");
   renderAll(); toast("已重置");
 }
 function showHelp() {
   var k = [["→ / 空白 / PageDown", "下一步（全部揭曉後換頁）"], ["← / PageUp", "上一步"], ["Home", "回到封面"], ["1 2 3 4", "幫該組加 1 分"],
     ["點組名", "+1（Shift+點 −1）"], ["S", "顯示／隱藏加分板"], ["T", "顯示／隱藏計時器"], ["0", "計時器歸零重新開始"],
-    ["B", "開／關電子板書"], ["N", "教師提示字條"], ["P", "講稿總表（可列印）"],
+    ["B", "開／關電子板書"], ["K", "打開課本（螢光筆、橡皮擦）"], ["N", "教師提示字條"], ["P", "講稿總表（可列印）"],
     ["F", "全螢幕"], ["R", "重置全部"], ["?", "這個說明"], ["Esc", "關閉視窗"]];
   openModal('<h2>快捷鍵</h2><div class="keys">' + k.map(function (x) { return "<div><kbd>" + x[0] + "</kbd>" + x[1] + "</div>"; }).join("") + '</div><div class="mbtns"><button data-act="cancel">關閉（Esc）</button></div>', closeModal);
 }
@@ -1342,6 +1521,144 @@ function toggleFull() {
 }
 
 /* ---------- 講稿總表 ---------- */
+/* ---------- 名詞小卡 ---------- */
+function openGloss(el) {
+  var t = el.getAttribute("data-g"), G = GLOSSARY[t], box = $("gloss");
+  if (!G) return;
+  box.innerHTML = '<button class="gx" data-gx="1" title="關閉">×</button><div class="gt1">' + t + '</div><div class="gd">' + G.d + '</div>' +
+    (G.q ? '<div class="gq"><b>想一想</b>　' + G.q + (G.a ? '<button class="gbtn" data-ga="1">看答案</button><div class="ga">' + G.a + '</div>' : '') + '</div>' : '');
+  box.classList.add("show");
+  var r = el.getBoundingClientRect(), s = stage.getBoundingClientRect();
+  var x = (r.left - s.left) / scale, yb = (r.bottom - s.top) / scale, yt = (r.top - s.top) / scale, h = box.offsetHeight;
+  var ty = yb + 14; if (ty + h > 1060) ty = Math.max(20, yt - h - 14);
+  box.style.left = Math.max(20, Math.min(1920 - 660, x - 40)) + "px"; box.style.top = ty + "px";
+}
+function closeGloss() { $("gloss").classList.remove("show"); }
+$("gloss").addEventListener("click", function (e) {
+  if (e.target.closest("[data-gx]")) closeGloss();
+  else if (e.target.closest("[data-ga]")) { var a = $("gloss").querySelector(".ga"); if (a) a.classList.add("on"); }
+});
+document.addEventListener("click", function (e) { if (!e.target.closest("#gloss") && !e.target.closest(".gt")) closeGloss(); });
+
+/* ---------- 站① 延伸補充 ---------- */
+function openExt() {
+  var E = EXT_CULTURE;
+  $("ext").innerHTML = '<button class="pclose" data-act="close">關閉（Esc）</button><div class="ext-t">' + E.title + '</div><div class="ext-s">' + E.sub + '</div>' +
+    fig("building-facade.png", { style: "left:60px;top:160px;width:560px;height:740px", cls: "top" }) +
+    '<div class="ecards">' + E.cards.map(function (c, i) {
+      return '<div class="ecard" data-ec="' + i + '"><span class="et" style="background:' + c.color + '">' + c.tag + '</span><div class="eq">' + c.q + '</div><div class="eh">點一下看答案</div><div class="ea">' + c.a + '</div></div>';
+    }).join("") + '</div>' +
+    '<div class="esum" data-es="1"><span class="eh">全部翻完後，點這裡看統整</span></div>';
+  $("ext").classList.add("show"); closeGloss();
+}
+function closeExt() { $("ext").classList.remove("show"); }
+$("ext").addEventListener("click", function (e) {
+  var el;
+  if (e.target.closest("[data-act='close']")) { closeExt(); return; }
+  if ((el = e.target.closest(".ecard"))) { el.classList.toggle("open"); return; }
+  if ((el = e.target.closest(".esum"))) { el.innerHTML = EXT_CULTURE.sum; el.className = "esum"; void el.offsetWidth; el.className = "esum pop on"; }
+});
+
+/* ---------- 課本面板：螢光筆（直線）、橡皮擦 ---------- */
+var TB_COL = { y: "rgba(255,214,0,0.45)", p: "rgba(255,105,170,0.38)" };
+var TB_W = [[1, "中"], [0.6, "細"], [1.5, "粗"]];
+var tbS = { keys: [], cur: 0, tool: "y", wi: 0, strokes: {}, hist: {}, draw: null };
+function tbKeys() { var P = cur(), k = P.id; if (P.type === "map" && state.station >= 0) k = STATIONS[state.station].key; return TEXTBOOK[k] || ["p62-63"]; }
+function tbOpen() { return $("tb").classList.contains("show"); }
+function openTb() { tbS.keys = tbKeys(); tbS.cur = 0; $("tb").classList.add("show"); closeGloss(); renderTbTabs(); loadTb(); }
+function closeTb() { $("tb").classList.remove("show"); tbS.draw = null; }
+function renderTbTabs() {
+  $("tbTabs").innerHTML = tbS.keys.map(function (k, i) { return '<button data-tab="' + i + '" class="' + (i === tbS.cur ? "on" : "") + '">' + TB_IMG[k].label + '</button>'; }).join("");
+}
+function tbKey() { return tbS.keys[tbS.cur]; }
+function tbList() { var k = tbKey(); return tbS.strokes[k] || (tbS.strokes[k] = []); }
+function tbHist() { var k = tbKey(); return tbS.hist[k] || (tbS.hist[k] = []); }
+function loadTb() {
+  var k = tbKey(), img = $("tbImg"), box = $("tbBox");
+  box.classList.remove("err"); $("tbPh").textContent = TB_IMG[k].src + "（圖片讀取失敗）";
+  img.onload = fitTb;
+  img.onerror = function () { box.classList.add("err"); box.style.left = "0px"; box.style.top = "0px"; box.style.width = "1860px"; box.style.height = "964px"; };
+  img.src = TB_IMG[k].src;
+  if (img.complete && img.naturalWidth) fitTb();
+}
+function fitTb() {
+  var img = $("tbImg"), box = $("tbBox"), cv = $("tbCv");
+  if (!img.naturalWidth) return;
+  var r = Math.min(1860 / img.naturalWidth, 964 / img.naturalHeight);
+  var w = Math.round(img.naturalWidth * r), h = Math.round(img.naturalHeight * r);
+  box.style.width = w + "px"; box.style.height = h + "px";
+  box.style.left = Math.round((1860 - w) / 2) + "px"; box.style.top = Math.round((964 - h) / 2) + "px";
+  cv.width = w; cv.height = h; cv.style.width = w + "px"; cv.style.height = h + "px";
+  drawTb();
+}
+function drawTb(preview) {
+  var cv = $("tbCv"), ctx = cv.getContext("2d"), w = cv.width, h = cv.height;
+  ctx.clearRect(0, 0, w, h);
+  var list = tbList().slice(); if (preview) list.push(preview);
+  list.forEach(function (s) {
+    ctx.strokeStyle = TB_COL[s.c]; ctx.lineWidth = s.w * h; ctx.lineCap = "butt";
+    ctx.beginPath(); ctx.moveTo(s.x1 * w, s.y1 * h); ctx.lineTo(s.x2 * w, s.y2 * h); ctx.stroke();
+  });
+}
+function tbPos(e) { var r = $("tbCv").getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; }
+// 螢光筆一律畫直線：起點到終點；接近水平時自動拉成水平線
+function tbStroke(d, p) {
+  var cv = $("tbCv"), dx = (p.x - d.x1) * cv.width, dy = (p.y - d.y1) * cv.height;
+  return { c: tbS.tool, w: TB_IMG[tbKey()].pen * TB_W[tbS.wi][0], x1: d.x1, y1: d.y1, x2: p.x, y2: Math.abs(dy) < Math.abs(dx) * 0.3 ? d.y1 : p.y };
+}
+function segDist(px, py, ax, ay, bx, by) {
+  var dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy, t = L ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / L)) : 0;
+  var x = ax + t * dx, y = ay + t * dy; return Math.sqrt((px - x) * (px - x) + (py - y) * (py - y));
+}
+function tbErase(p) {
+  var cv = $("tbCv"), w = cv.width, h = cv.height, list = tbList(), removed = [];
+  for (var i = list.length - 1; i >= 0; i--) {
+    var s = list[i];
+    if (segDist(p.x * w, p.y * h, s.x1 * w, s.y1 * h, s.x2 * w, s.y2 * h) <= s.w * h / 2 + 8) removed.push(list.splice(i, 1)[0]);
+  }
+  if (removed.length) { tbHist().push({ del: removed }); drawTb(); }
+}
+function tbUndo() {
+  var hs = tbHist().pop(), list = tbList(); if (!hs) return;
+  if (hs.add) { var i = list.indexOf(hs.add); if (i >= 0) list.splice(i, 1); }
+  else if (hs.del) hs.del.forEach(function (s) { list.push(s); });
+  else if (hs.clear) tbS.strokes[tbKey()] = hs.clear;
+  drawTb();
+}
+$("tbCv").addEventListener("mousedown", function (e) {
+  if (e.button !== 0) return; e.preventDefault();
+  var p = tbPos(e);
+  if (tbS.tool === "e") { tbS.draw = { erase: true }; tbErase(p); }
+  else tbS.draw = { x1: p.x, y1: p.y };
+});
+document.addEventListener("mousemove", function (e) {
+  if (!tbS.draw) return;
+  var p = tbPos(e);
+  if (tbS.draw.erase) tbErase(p); else drawTb(tbStroke(tbS.draw, p));
+});
+document.addEventListener("mouseup", function (e) {
+  if (!tbS.draw) return;
+  var d = tbS.draw; tbS.draw = null;
+  if (d.erase) return;
+  var s = tbStroke(d, tbPos(e)), cv = $("tbCv");
+  if (Math.abs(s.x2 - s.x1) * cv.width + Math.abs(s.y2 - s.y1) * cv.height > 6) { tbList().push(s); tbHist().push({ add: s }); }
+  drawTb();
+});
+$("tb").addEventListener("click", function (e) {
+  var b = e.target.closest("button"); if (!b) return;
+  if (b.getAttribute("data-tab") !== null) { tbS.cur = +b.getAttribute("data-tab"); renderTbTabs(); loadTb(); return; }
+  var tool = b.getAttribute("data-tool"), act = b.getAttribute("data-act");
+  if (tool) {
+    tbS.tool = tool;
+    var bs = $("tbTools").querySelectorAll("[data-tool]"); for (var i = 0; i < bs.length; i++) bs[i].classList.toggle("on", bs[i] === b);
+    $("tbCv").classList.toggle("erase", tool === "e");
+  } else if (act === "w") { tbS.wi = (tbS.wi + 1) % TB_W.length; $("tbW").textContent = "筆寬：" + TB_W[tbS.wi][1]; }
+  else if (act === "undo") tbUndo();
+  else if (act === "clear") { var list = tbList(); if (list.length) { tbHist().push({ clear: list.slice() }); tbS.strokes[tbKey()] = []; drawTb(); } }
+  else if (act === "close") closeTb();
+});
+$("btnTb").addEventListener("click", function () { if (tbOpen()) closeTb(); else openTb(); });
+
 function buildNotesView() {
   function qs(list) { return list.length ? list.map(function (q) { return '<div><span class="lvl">' + q[1] + '</span>' + q[0] + '</div>'; }).join("") : "—"; }
   function strip(s) { return s.replace(/<[^>]+>/g, ""); }
@@ -1374,6 +1691,23 @@ document.addEventListener("keydown", function (e) {
     if (k === "Escape") closeModal(); else if (k === "Enter" && ui.modal.ok) ui.modal.ok();
     e.preventDefault(); return;
   }
+  // 課本面板開著：←→ 切換頁籤、Ctrl+Z 復原、K／Esc 關閉；不會誤換投影片
+  if (tbOpen()) {
+    if (k === "Escape" || k === "k" || k === "K") { e.preventDefault(); closeTb(); return; }
+    if ((e.ctrlKey || e.metaKey) && (k === "z" || k === "Z")) { e.preventDefault(); tbUndo(); return; }
+    if (k === "ArrowRight" || k === "ArrowLeft") {
+      e.preventDefault(); var n = tbS.keys.length;
+      tbS.cur = (tbS.cur + (k === "ArrowRight" ? 1 : n - 1)) % n; renderTbTabs(); loadTb(); return;
+    }
+    if (k.length === 1 && "1234".indexOf(k) >= 0) addScore(+k - 1, 1);
+    if (k === " " || k === "Enter" || k === "PageDown" || k === "PageUp" || k === "Backspace") e.preventDefault();
+    return;
+  }
+  if ($("ext").classList.contains("show")) {
+    if (k === "Escape") closeExt();
+    else if (k.length === 1 && "1234".indexOf(k) >= 0) addScore(+k - 1, 1);
+    e.preventDefault(); return;
+  }
   if (e.ctrlKey || e.altKey || e.metaKey) return;
   if (k === "?" || (k === "/" && e.shiftKey)) { e.preventDefault(); showHelp(); return; }
   switch (k) {
@@ -1391,12 +1725,16 @@ document.addEventListener("keydown", function (e) {
     case "p": openNotesView(); break;
     case "f": toggleFull(); break;
     case "r": askReset(); break;
-    case "escape": $("board").classList.remove("open"); ui.notes = false; applyToggles(); break;
+    case "k": openTb(); break;
+    case "escape": closeGloss(); $("board").classList.remove("open"); ui.notes = false; applyToggles(); break;
   }
 });
 
 pageEl.addEventListener("click", function (e) {
   var t = e.target, el;
+  if ((el = t.closest(".gt"))) { openGloss(el); return; }
+  if (t.closest(".extbtn")) { openExt(); return; }
+  if ((el = t.closest(".fig.fdpick")) && cur().id === "house" && state.step <= 1) { clickFind(el, e); return; }
   if ((el = t.closest(".mapbtn"))) { openStation(+el.getAttribute("data-i")); return; }
   if (t.closest(".backmap")) { closeStation(); return; }
   if (t.closest(".stampbtn")) { completeStation(); return; }
