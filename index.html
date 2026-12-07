@@ -335,6 +335,13 @@ body.notes #viewport{display:none}
 .fd{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:6px solid var(--brick);z-index:2}
 .fd.same{border-color:var(--indigo)}
 .fig.fdpick .imgbox{cursor:pointer}
+.imgbox img{cursor:zoom-in}
+#zoom{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:78;background:rgba(28,22,18,.86);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#zoom.show{display:flex}
+#zoom img{max-width:1840px;max-height:930px;border-radius:14px;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.4);cursor:default}
+#zoom .zcap{color:#fff;font-size:30px;font-weight:700}
+#zoom .zcap:empty{display:none}
+#zoom .zhint{color:rgba(255,255,255,.7);font-size:22px}
 .fdmiss{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;color:var(--bad);font-size:60px;font-weight:700;line-height:70px;text-align:center;pointer-events:none;z-index:3;animation:shake 420ms}
 .fdc{display:inline-block;margin-left:18px;font-size:28px;color:var(--g1);vertical-align:middle}
 .fdc b{color:var(--brick);font-size:34px}
@@ -466,6 +473,7 @@ body.notes #viewport{display:none}
       <div class="tb-area"><div class="tb-box" id="tbBox"><img id="tbImg" alt="課本" draggable="false"><canvas id="tbCv"></canvas><div class="tb-ph" id="tbPh"></div></div></div>
     </div>
     <div id="toast"></div>
+    <div id="zoom"><img alt="放大圖片"><div class="zcap"></div><div class="zhint">點一下空白處（或按 Esc）回到頁面</div></div>
     <div id="modal"></div>
   </div>
 </div>
@@ -1541,7 +1549,7 @@ function askReset() {
 function doReset() {
   closeModal();
   state = defaultState(); optSel = {}; oxSel = {}; sitPick = null; crossLv = {}; matchS = null; ui.notes = false;
-  tbS.strokes = {}; tbS.hist = {}; closeTb(); closeExt(); closeGloss(); fdFound = {};
+  tbS.strokes = {}; tbS.hist = {}; closeTb(); closeZoom(); closeExt(); closeGloss(); fdFound = {};
   $("board").classList.remove("open"); $("boardTab").classList.remove("new");
   renderAll(); toast("已重置");
 }
@@ -1697,6 +1705,20 @@ $("tb").addEventListener("click", function (e) {
 });
 $("btnTb").addEventListener("click", function () { if (tbOpen()) closeTb(); else openTb(); });
 $("pgno").addEventListener("click", askJump);
+/* 點圖片放大；點放大圖以外的空白處（或按 Esc）關閉 */
+function zoomOpen() { return $("zoom").classList.contains("show"); }
+function openZoom(img) {
+  var f = img.closest(".fig"), cap = f && f.querySelector(".figcap");
+  var zi = $("zoom").querySelector("img");
+  var r = Math.min(1840 / img.naturalWidth, 930 / img.naturalHeight);   // 放到畫面能容納的最大
+  zi.style.width = Math.round(img.naturalWidth * r) + "px"; zi.style.height = Math.round(img.naturalHeight * r) + "px";
+  zi.src = img.src;
+  $("zoom").querySelector(".zcap").textContent = cap ? cap.textContent : "";
+  closeGloss(); $("zoom").classList.add("show");
+}
+function closeZoom() { $("zoom").classList.remove("show"); }
+$("zoom").addEventListener("click", function (e) { if (e.target.tagName !== "IMG") closeZoom(); });
+$("ext").addEventListener("click", function (e) { if (e.target.tagName === "IMG" && e.target.closest(".imgbox")) openZoom(e.target); });
 
 function buildNotesView() {
   function qs(list) { return list.length ? list.map(function (q) { return '<div><span class="lvl">' + q[1] + '</span>' + q[0] + '</div>'; }).join("") : "—"; }
@@ -1730,6 +1752,7 @@ document.addEventListener("keydown", function (e) {
     if (k === "Escape") closeModal(); else if (k === "Enter" && ui.modal.ok) ui.modal.ok();
     e.preventDefault(); return;
   }
+  if (zoomOpen()) { if (k === "Escape" || k === " " || k === "Enter" || k.indexOf("Arrow") === 0) { e.preventDefault(); closeZoom(); } return; }
   // 課本面板開著：←→ 切換頁籤、Ctrl+Z 復原、K／Esc 關閉；不會誤換投影片
   if (tbOpen()) {
     if (k === "Escape" || k === "k" || k === "K") { e.preventDefault(); closeTb(); return; }
@@ -1775,6 +1798,7 @@ pageEl.addEventListener("click", function (e) {
   if ((el = t.closest(".gt"))) { openGloss(el); return; }
   if (t.closest(".extbtn")) { openExt(); return; }
   if ((el = t.closest(".fig.fdpick")) && cur().id === "house" && state.step <= 1) { clickFind(el, e); return; }
+  if (t.tagName === "IMG" && t.closest(".imgbox")) { openZoom(t); return; }
   if ((el = t.closest(".mapbtn"))) { openStation(+el.getAttribute("data-i")); return; }
   if (t.closest(".backmap")) { closeStation(); return; }
   if (t.closest(".stampbtn")) { completeStation(); return; }
